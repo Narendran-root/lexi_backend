@@ -5,6 +5,7 @@ from io import BytesIO
 from PIL import Image
 import pytesseract
 
+
 BASE = "https://e-jagriti.gov.in"
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -36,31 +37,4 @@ async def captcha_image(token: str):
     image_bytes = base64.b64decode(captcha_base64)
     return Response(content=image_bytes, media_type="image/png")
 
-# ---------------- New POST endpoint: solve captcha ----------------
-@router.post("/solve")
-async def solve_captcha(data: dict = Body(...)):
-    """
-    Solve captcha from base64 image and return the value + token.
-    Expects JSON body:
-    {
-        "captcha_base64": "...",
-        "captcha_token": "..."
-    }
-    """
-    captcha_base64 = data.get("captcha_base64")
-    captcha_token = data.get("captcha_token")
 
-    if not captcha_base64 or not captcha_token:
-        return {"error": True, "message": "captcha_base64 and captcha_token are required."}
-
-    # Decode base64 image
-    image_bytes = base64.b64decode(captcha_base64)
-    image = Image.open(BytesIO(image_bytes))
-
-    # OCR
-    captcha_value = pytesseract.image_to_string(image).strip()
-
-    return {
-        "captcha_value": captcha_value,
-        "captcha_token": captcha_token
-    }

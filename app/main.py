@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from app.routes import states, commission, cases, captcha
+from app.utils import mappings
 
 app = FastAPI(
     title="Lexi DCDRC Scraper API",
@@ -9,5 +10,6 @@ app = FastAPI(
 
 app.include_router(states.router)
 app.include_router(commission.router)
-app.include_router(cases.router)
 app.include_router(captcha.router)
+app.include_router(cases.router)
+
