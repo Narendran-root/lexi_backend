@@ -48,8 +48,8 @@ pydantic for request/response models
 Local Setup
 bash
 Copy code
-git clone https://github.com/YOUR_USERNAME/lexi-dcdrc-search.git
-cd lexi-dcdrc-search
+git clone https://github.com/Narendran-root/lexi_backend.git
+cd lexi-backend
 python -m venv venv
 source venv/bin/activate  # On Windows use venv\Scripts\activate
 pip install -r requirements.txt
